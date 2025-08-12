@@ -45,6 +45,21 @@
     </div>
 </div>
 
+<div class="flex gap-4 items-center justify-end text-sm">
+    @auth
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 transition shadow-inner text-red-600 font-medium">
+                Logout ({{ Auth::user()->name }})
+            </button>
+        </form>
+    @else
+        <a href="{{ route('login') }}" class="text-blue-600 hover:underline">Login</a>
+        <a href="{{ route('register') }}" class="text-blue-600 hover:underline">Register</a>
+    @endauth
+</div>
+
+
 <!-- <div class="mt-4">
     <label class="text-sm font-medium">Debug Gradient Preview:</label>
     <select onchange="debugSetTimePeriod(this.value)" class="ml-2 px-2 py-1 border rounded">
@@ -149,7 +164,7 @@
 
         const form = document.getElementById('logFlightForm');
         for (const key in flightData) {
-            const input = form.querySelector(`[name="${key}"]`);
+            const input = form.querySelector([name="${key}"]);
             if (input) input.value = flightData[key];
         }
 
@@ -185,7 +200,7 @@
 function matchGradientHeight() {
     const docHeight = document.documentElement.scrollHeight;
     document.querySelectorAll('#gradient-left > div, #gradient-right > div').forEach(el => {
-        el.style.height = `${docHeight}px`;
+        el.style.height = ${docHeight}px;
     });
 }
 
@@ -222,15 +237,15 @@ function setGradientByTime() {
 
     if (left && right) {
         // Two layers: background color and white fade
-        left.style.backgroundImage = `
+        left.style.backgroundImage = 
             ${gradient},
             linear-gradient(to right, transparent, white 80%)
-        `;
+        ;
 
-        right.style.backgroundImage = `
+        right.style.backgroundImage = 
             ${gradient},
             linear-gradient(to left, transparent, white 80%)
-        `;
+        ;
 
         // Make sure blend mode is removed for stacking
         left.style.backgroundBlendMode = 'normal';
@@ -275,8 +290,8 @@ setInterval(setGradientByTime, 5 * 60 * 1000);
         const right = document.querySelector('#gradient-right > div');
 
         if (left && right) {
-            left.style.background = `linear-gradient(to right, ${leftColor}, white)`;
-            right.style.background = `linear-gradient(to left, ${rightColor}, white)`;
+            left.style.background = linear-gradient(to right, ${leftColor}, white);
+            right.style.background = linear-gradient(to left, ${rightColor}, white);
         }
         window.debugSetTimePeriod = function (period) {
     if (!timeGradients[period]) {
@@ -290,15 +305,15 @@ setInterval(setGradientByTime, 5 * 60 * 1000);
     const gradient = timeGradients[period];
 
     if (left && right) {
-        left.style.backgroundImage = `
+        left.style.backgroundImage = 
             ${gradient},
             linear-gradient(to right, transparent, white 80%)
-        `;
+        ;
 
-        right.style.backgroundImage = `
+        right.style.backgroundImage = 
             ${gradient},
             linear-gradient(to left, transparent, white 80%)
-        `;
+        ;
     }
 };
 

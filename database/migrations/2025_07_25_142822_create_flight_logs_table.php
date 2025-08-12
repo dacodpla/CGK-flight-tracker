@@ -20,6 +20,7 @@ return new class extends Migration
         $table->string('status')->nullable();
         $table->text('note')->nullable(); // personal note
         $table->timestamps();
+        $table->foreignId('user_id')->constrained()->onDelete('cascade');
     });
 }
 
